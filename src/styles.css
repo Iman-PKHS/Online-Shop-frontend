@@ -1,0 +1,150 @@
+:root {
+  --bg: #fee7dc;
+  --btn: #e45989;
+  --text: #111111;
+  --muted: #6d5a55;
+  --line: #e3c7ba;
+  --card: #ffffff;
+  --danger: #b00020;
+  --ok: #1b7a3d;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-width: 1100px; /* desktop only */
+  font-family: 'Vazirmatn FD', system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  line-height: 1.7;
+}
+a { color: inherit; }
+.muted { color: var(--muted); }
+.latin { direction: ltr; unicode-bidi: plaintext; font-family: system-ui, sans-serif; }
+h1 { font-size: 1.4rem; margin: 0 0 16px; }
+h2 { font-size: 1.1rem; margin: 32px 0 12px; }
+
+/* ---------- top bar and page shell ---------- */
+.topbar {
+  display: flex; justify-content: space-between; align-items: center;
+  max-width: 1400px; margin: 0 auto; padding: 14px 24px;
+  border-bottom: 1px solid var(--line);
+}
+.topbar nav { display: flex; gap: 16px; align-items: center; }
+.brand { font-weight: 600; text-decoration: none; font-size: 1.3rem; }
+.shell { display: flex; gap: 24px; max-width: 1400px; margin: 0 auto; padding: 24px; align-items: flex-start; }
+.content { flex: 1; min-width: 0; }
+.side { width: 220px; flex-shrink: 0; display: grid; gap: 4px; position: sticky; top: 16px; }
+/* Menu items: black text on the page color; the clicked (current) one gets the pink background. */
+.side a { padding: 10px 14px; border-radius: 6px; text-decoration: none; background: var(--bg); color: #000; }
+.side a:hover { background: rgba(228, 89, 137, 0.25); }
+.side a.active { background: var(--btn); color: #fff; /* for white text on the pink item, change #000 to #fff */ font-weight: 600; }
+
+.cartlink { position: relative; text-decoration: none; font-size: 1.3rem; }
+.cartlink .count {
+  position: absolute; top: -8px; inset-inline-start: -10px;
+  background: var(--btn); color: #000; border-radius: 10px;
+  font-size: 0.7rem; min-width: 18px; padding: 0 5px; text-align: center; line-height: 18px;
+}
+.dropdown { position: relative; }
+.dropdown .menu {
+  position: absolute; inset-inline-end: 0; top: 100%; margin-top: 6px; z-index: 50;
+  background: var(--card); border: 1px solid var(--line); border-radius: 8px;
+  min-width: 190px; display: grid; box-shadow: 0 6px 18px rgba(0, 0, 0, 0.12); overflow: hidden;
+}
+.dropdown .menu a, .dropdown .menu button {
+  display: block; text-align: start; padding: 10px 14px; border: none; border-radius: 0;
+  background: none; color: var(--text); text-decoration: none; width: 100%;
+}
+.dropdown .menu a:hover, .dropdown .menu button:hover { background: rgba(228, 89, 137, 0.2); filter: none; }
+
+/* ---------- form controls ---------- */
+input, select, textarea, .dateinput {
+  font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 6px;
+  background: var(--card); width: 100%;
+}
+textarea { resize: vertical; }
+input:focus, select:focus, textarea:focus, .dateinput:focus { outline: 2px solid var(--text); outline-offset: -1px; }
+input[type='checkbox'] { width: auto; }
+
+/* Every button is pink with black text. */
+button, a.btn {
+  font: inherit; padding: 8px 16px; border: 1px solid rgba(0, 0, 0, 0.3);
+  background: var(--btn); color: #000; border-radius: 6px; cursor: pointer; text-decoration: none;
+}
+button:hover:not(:disabled), a.btn:hover { filter: brightness(0.94); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+button.on { border: 2px solid #000; font-weight: 600; }
+/* Small text-style actions inside lists ("ویرایش", "حذف") stay as plain links. */
+button.link { background: none; border: none; padding: 0; color: inherit; text-decoration: underline; }
+a.btn { display: inline-block; }
+
+.form { max-width: 400px; display: grid; gap: 12px; }
+.form label { display: grid; gap: 4px; font-size: 0.9rem; }
+.form .hint, .hint { font-size: 0.8rem; color: var(--muted); }
+.error { color: var(--danger); font-size: 0.9rem; }
+.success { color: var(--ok); font-size: 0.9rem; }
+.row { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+.checkline { display: flex; gap: 6px; align-items: center; }
+
+/* ---------- lists and cards ---------- */
+.filters { display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); margin-bottom: 16px; }
+.filters .wide { grid-column: 1 / -1; }
+.grid { display: grid; gap: 16px; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); }
+.card { border: 1px solid var(--line); border-radius: 8px; overflow: hidden; display: grid; background: var(--card); text-decoration: none; color: inherit; }
+.card:hover { border-color: var(--text); }
+.card .img { aspect-ratio: 1 / 1; background: #f4f4f4; display: grid; place-items: center; color: var(--muted); }
+.card .img img { width: 100%; height: 100%; object-fit: cover; }
+.card .body { padding: 12px; display: grid; gap: 4px; }
+.card .name { font-weight: 600; }
+.badge { font-size: 0.75rem; color: var(--danger); }
+.pager { display: flex; gap: 12px; align-items: center; justify-content: center; margin-top: 24px; }
+ul.plain { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; }
+
+.detail { display: grid; gap: 24px; grid-template-columns: 1fr 1fr; align-items: start; }
+.detail .img.big { aspect-ratio: 1 / 1; background: #f4f4f4; border-radius: 8px; overflow: hidden; display: grid; place-items: center; color: var(--muted); }
+.detail .img.big img { width: 100%; height: 100%; object-fit: cover; }
+.detail .info { display: grid; gap: 8px; }
+.price { font-size: 1.3rem; font-weight: 600; }
+
+.comment, .reviewbox, .ordercard, .cartline, .gateway {
+  background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px;
+}
+.reviewbox { margin-bottom: 16px; }
+.comment { display: grid; gap: 4px; }
+.reply { margin-top: 8px; margin-inline-start: 16px; padding-inline-start: 12px; border-inline-start: 2px solid var(--line); }
+.ordercard { display: grid; gap: 4px; }
+.cartline { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+.cartline .thumb { width: 56px; height: 56px; background: #f4f4f4; border-radius: 6px; overflow: hidden; }
+.cartline .thumb img { width: 100%; height: 100%; object-fit: cover; }
+.cartline .grow { flex: 1; min-width: 140px; }
+.cartline .linetotal { min-width: 120px; text-align: end; }
+.total { font-size: 1.2rem; font-weight: 600; margin: 16px 0; }
+.gateway { border: 2px dashed var(--text); padding: 24px; display: grid; gap: 8px; max-width: 460px; }
+.status { font-size: 0.8rem; padding: 2px 8px; border: 1px solid var(--muted); border-radius: 12px; background: var(--card); }
+.status.Paid, .status.Delivered { color: var(--ok); border-color: var(--ok); }
+.status.Cancelled { color: var(--danger); border-color: var(--danger); }
+.chks { display: grid; gap: 6px; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); }
+
+.subbox { border: 1px solid var(--line); border-radius: 6px; padding: 10px 12px; margin-top: 6px; background: #fff8f4; }
+dl.kv { margin: 0; display: grid; gap: 4px; }
+dl.kv > div { display: grid; grid-template-columns: minmax(120px, 170px) 1fr; gap: 8px; }
+dl.kv dt { color: var(--muted); font-size: 0.85rem; }
+dl.kv dd { margin: 0; overflow-wrap: anywhere; }
+
+/* ---------- popups ---------- */
+.overlay { position: fixed; inset: 0; background: rgba(0, 0, 0, 0.4); display: grid; place-items: center; z-index: 100; }
+.modal { background: var(--card); border-radius: 10px; padding: 24px; max-width: 460px; width: 90%; display: grid; gap: 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25); }
+
+/* Jalali date picker input */
+.rmdp-container { width: 100%; }
+
+/* password box with show/hide button, rules list, notices */
+.pwrow { display: flex; gap: 8px; align-items: stretch; }
+.pwrow input { flex: 1; }
+.pwrow button { white-space: nowrap; }
+.rules { display: block; }
+.notice { background: var(--card); border: 1px solid var(--line); border-radius: 8px; padding: 12px; }
+.ordercard .actions { display: flex; gap: 8px; align-items: center; }
+
+/* picture preview in the admin item form */
+.imgpreview img { max-width: 180px; max-height: 180px; border-radius: 8px; border: 1px solid var(--line); background: #fff; display: block; }
